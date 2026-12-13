@@ -18,13 +18,6 @@ class CapabilitiesLedger extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // Section header anchored by a judicial double rule
-        Container(
-          width: 48,
-          height: 3,
-          color: LandingPalette.maroon,
-        ),
-        const SizedBox(height: 14),
         Text(
           'Seven tools built around real Indian legal workflows',
           style: LandingTypography.heading(isDesktop ? 30 : 24),
@@ -98,14 +91,9 @@ class _PrimaryDeskPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: LandingPalette.sheet,
-        border: Border(
-          left: BorderSide(color: LandingPalette.maroon, width: 4),
-          top: BorderSide(color: LandingPalette.rule, width: 1),
-          right: BorderSide(color: LandingPalette.rule, width: 1),
-          bottom: BorderSide(color: LandingPalette.rule, width: 1),
-        ),
+        border: Border.all(color: LandingPalette.navy, width: 1.2),
       ),
       padding: const EdgeInsets.all(24),
       child: Column(
@@ -140,11 +128,9 @@ class _PrimaryDeskPanel extends StatelessWidget {
           Container(
             width: double.infinity,
             padding: const EdgeInsets.all(14),
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               color: LandingPalette.sheetTint,
-              border: Border(
-                left: BorderSide(color: LandingPalette.navy, width: 2),
-              ),
+              border: Border.all(color: LandingPalette.rule, width: 1),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,

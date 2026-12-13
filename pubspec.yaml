@@ -66,3 +66,15 @@ flutter:
         - asset: assets/Fonts/NotoSansDevanagari-Regular.ttf
         - asset: assets/Fonts/NotoSansDevanagari-Bold.ttf
           weight: 700
+    - family: NotoSerif
+      fonts:
+        - asset: assets/Fonts/NotoSerif-Regular.ttf
+        - asset: assets/Fonts/NotoSerif-Bold.ttf
+          weight: 700
+    - family: IBMPlexSans
+      fonts:
+        - asset: assets/Fonts/IBMPlexSans-Regular.ttf
+        - asset: assets/Fonts/IBMPlexSans-SemiBold.ttf
+          weight: 600
+        - asset: assets/Fonts/IBMPlexSans-Bold.ttf
+          weight: 700

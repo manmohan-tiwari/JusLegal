@@ -7,8 +7,13 @@ import 'landing_theme.dart';
 /// matters for everyday Indian citizens.
 class CivicAccessSection extends StatelessWidget {
   final bool isDesktop;
+  final double horizontalPadding;
 
-  const CivicAccessSection({super.key, required this.isDesktop});
+  const CivicAccessSection({
+    super.key,
+    required this.isDesktop,
+    required this.horizontalPadding,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -18,21 +23,12 @@ class CivicAccessSection extends StatelessWidget {
       width: double.infinity,
       color: LandingPalette.navy,
       padding: EdgeInsets.symmetric(
-        horizontal: isDesktop ? 40 : 20,
+        horizontal: horizontalPadding,
         vertical: isDesktop ? 72 : 52,
       ),
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 1120),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Container(
-                width: 48,
-                height: 3,
-                color: LandingPalette.maroon,
-              ),
-              const SizedBox(height: 16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
               ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 760),
                 child: Text(
@@ -105,8 +101,6 @@ class CivicAccessSection extends StatelessWidget {
                       ),
               ),
             ],
-          ),
-        ),
       ),
     );
   }

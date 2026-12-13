@@ -48,20 +48,21 @@ class _LandingScreenState extends State<LandingScreen> {
         child: LayoutBuilder(
           builder: (context, constraints) {
             final width = constraints.maxWidth;
-            final isDesktop = width >= 920;
-            final isTablet = width >= 600 && width < 920;
-            final horizontalPad = isDesktop ? 40.0 : (isTablet ? 28.0 : 20.0);
+            final isDesktop = width >= 960;
+            final isTablet = width >= 600 && width < 960;
+            final horizontalPad = isDesktop
+                ? (width * 0.038).clamp(40.0, 64.0)
+                : (isTablet ? 28.0 : 20.0);
 
             return SingleChildScrollView(
               controller: _scrollController,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  // Top Gazette Rule
-                  Container(height: 5, color: LandingPalette.navy),
-                  Container(height: 2, color: LandingPalette.maroon),
+                  // Top Masthead Frame
+                  Container(height: 4, color: LandingPalette.navy),
 
-                  // Masthead Navigation
+                  // Full-bleed Masthead Navigation
                   _MastheadBar(
                     isDesktop: isDesktop,
                     horizontalPadding: horizontalPad,
@@ -70,87 +71,72 @@ class _LandingScreenState extends State<LandingScreen> {
                     onSignInTap: _goToLogin,
                   ),
 
-                  // Hero Section
-                  Center(
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 1120),
-                      child: Padding(
-                        padding: EdgeInsets.fromLTRB(
-                          horizontalPad,
-                          isDesktop ? 56 : 32,
-                          horizontalPad,
-                          isDesktop ? 64 : 44,
-                        ),
-                        child: _HeroSection(
-                          isDesktop: isDesktop,
-                          onGetStarted: _goToLogin,
-                        ),
-                      ),
-                    ),
-                  ),
-
-                  // Ruled Divider between Hero and Capabilities Ledger
-                  Center(
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 1120),
-                      child: Padding(
-                        padding: EdgeInsets.symmetric(horizontal: horizontalPad),
-                        child: const Divider(
-                          height: 1,
-                          thickness: 1.5,
+                  // Full-bleed Hero Band on crisp document white
+                  Container(
+                    width: double.infinity,
+                    decoration: const BoxDecoration(
+                      color: LandingPalette.sheet,
+                      border: Border(
+                        bottom: BorderSide(
                           color: LandingPalette.navy,
+                          width: 1.5,
                         ),
                       ),
                     ),
+                    padding: EdgeInsets.fromLTRB(
+                      horizontalPad,
+                      isDesktop ? 52 : 28,
+                      horizontalPad,
+                      isDesktop ? 64 : 40,
+                    ),
+                    child: _HeroSection(
+                      isDesktop: isDesktop,
+                      isTablet: isTablet,
+                      onGetStarted: _goToLogin,
+                    ),
                   ),
 
-                  // Core Capabilities Ledger (All 7 Real Features)
+                  // Core Capabilities Ledger Band on archival paper
                   Container(
                     key: _capabilitiesKey,
-                    child: Center(
-                      child: ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: 1120),
-                        child: Padding(
-                          padding: EdgeInsets.fromLTRB(
-                            horizontalPad,
-                            isDesktop ? 60 : 44,
-                            horizontalPad,
-                            isDesktop ? 72 : 52,
-                          ),
-                          child: CapabilitiesLedger(isDesktop: isDesktop),
-                        ),
-                      ),
+                    width: double.infinity,
+                    color: LandingPalette.paper,
+                    padding: EdgeInsets.fromLTRB(
+                      horizontalPad,
+                      isDesktop ? 64 : 44,
+                      horizontalPad,
+                      isDesktop ? 72 : 52,
                     ),
+                    child: CapabilitiesLedger(isDesktop: isDesktop),
                   ),
 
-                  // Why This Matters for Everyday Indians (Deep Navy Band)
+                  // Why This Matters for Everyday Indians (Full-bleed Deep Navy Band)
                   Container(
                     key: _whyItMattersKey,
-                    child: CivicAccessSection(isDesktop: isDesktop),
-                  ),
-
-                  // Closing Invitation & Primary Action
-                  Center(
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 1120),
-                      child: Padding(
-                        padding: EdgeInsets.fromLTRB(
-                          horizontalPad,
-                          isDesktop ? 56 : 40,
-                          horizontalPad,
-                          isDesktop ? 48 : 36,
-                        ),
-                        child: _ClosingActionBand(
-                          isDesktop: isDesktop,
-                          onGetStarted: _goToLogin,
-                        ),
-                      ),
+                    child: CivicAccessSection(
+                      isDesktop: isDesktop,
+                      horizontalPadding: horizontalPad,
                     ),
                   ),
 
-                  // Civic Footer
+                  // Closing Invitation Band on crisp white
+                  Container(
+                    width: double.infinity,
+                    color: LandingPalette.sheet,
+                    padding: EdgeInsets.fromLTRB(
+                      horizontalPad,
+                      isDesktop ? 56 : 40,
+                      horizontalPad,
+                      isDesktop ? 56 : 40,
+                    ),
+                    child: _ClosingActionBand(
+                      isDesktop: isDesktop,
+                      onGetStarted: _goToLogin,
+                    ),
+                  ),
+
+                  // Full-bleed Civic Footer
                   _LandingFooter(
-                    isDesktop: isDesktop,
                     horizontalPadding: horizontalPad,
                     onPrivacyTap: () => context.push('/privacy-policy'),
                     onSignInTap: _goToLogin,
@@ -183,60 +169,62 @@ class _MastheadBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
+      width: double.infinity,
       decoration: const BoxDecoration(
         color: LandingPalette.sheet,
         border: Border(
           bottom: BorderSide(color: LandingPalette.rule, width: 1),
         ),
       ),
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 1120),
-          child: Padding(
-            padding: EdgeInsets.symmetric(
-              horizontal: horizontalPadding,
-              vertical: 14,
-            ),
-            child: Row(
+      padding: EdgeInsets.symmetric(
+        horizontal: horizontalPadding,
+        vertical: 14,
+      ),
+      child: Row(
               children: [
                 // Brand Mark + Wordmark
-                Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Image.asset(
-                      'assets/images/logo.png',
-                      height: 36,
-                      width: 36,
-                      fit: BoxFit.contain,
-                      errorBuilder: (_, __, ___) => const Icon(
-                        Icons.balance_outlined,
-                        size: 28,
-                        color: LandingPalette.navy,
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          LandingContent.brandName,
-                          style: LandingTypography.heading(20),
+                Expanded(
+                  child: Row(
+                    children: [
+                      Image.asset(
+                        'assets/images/logo.png',
+                        height: 36,
+                        width: 36,
+                        fit: BoxFit.contain,
+                        errorBuilder: (_, __, ___) => const Icon(
+                          Icons.balance_outlined,
+                          size: 28,
+                          color: LandingPalette.navy,
                         ),
-                        if (isDesktop)
-                          Text(
-                            'Citizen Legal Guidance for India',
-                            style: LandingTypography.body(
-                              12,
-                              color: LandingPalette.inkMuted,
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              LandingContent.brandName,
+                              style: LandingTypography.heading(20),
+                              overflow: TextOverflow.ellipsis,
                             ),
-                          ),
-                      ],
-                    ),
-                  ],
+                            if (isDesktop)
+                              Text(
+                                'Citizen Legal Guidance for India',
+                                style: LandingTypography.body(
+                                  12,
+                                  color: LandingPalette.inkMuted,
+                                ),
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
 
-                const Spacer(),
+                const SizedBox(width: 12),
 
                 if (isDesktop) ...[
                   TextButton(
@@ -292,70 +280,57 @@ class _MastheadBar extends StatelessWidget {
                 ),
               ],
             ),
-          ),
-        ),
-      ),
     );
   }
 }
 
+/// Broadsheet-inspired hero: full-span Noto Serif headline above a ruled
+/// asymmetric folio workbench pairing citizen actions with a live sample brief.
 class _HeroSection extends StatelessWidget {
   final bool isDesktop;
+  final bool isTablet;
   final VoidCallback onGetStarted;
 
   const _HeroSection({
     required this.isDesktop,
+    required this.isTablet,
     required this.onGetStarted,
   });
 
   @override
   Widget build(BuildContext context) {
-    final copyBlock = Column(
+    final headlineSize = isDesktop ? 54.0 : (isTablet ? 42.0 : 34.0);
+
+    final actionColumn = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          LandingContent.brandName,
-          style: LandingTypography.bodyStrong(
-            16,
-            color: LandingPalette.maroon,
-          ),
-        ),
-        const SizedBox(height: 10),
-        Text(
-          LandingContent.tagline,
-          style: LandingTypography.display(isDesktop ? 46 : 33),
-        ),
-        const SizedBox(height: 18),
-        Container(
-          width: 72,
-          height: 2,
-          color: LandingPalette.navy,
-        ),
-        const SizedBox(height: 18),
         ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 560),
+          constraints: const BoxConstraints(maxWidth: 520),
           child: Text(
             LandingContent.heroSummary,
             style: LandingTypography.body(isDesktop ? 17.5 : 16),
           ),
         ),
-        const SizedBox(height: 28),
-        ElevatedButton(
-          key: const Key('landing_get_started_cta'),
-          onPressed: onGetStarted,
-          style: ElevatedButton.styleFrom(
-            backgroundColor: LandingPalette.maroon,
-            foregroundColor: Colors.white,
-            elevation: 0,
-            minimumSize: const Size(210, 52),
-            padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 16),
-            shape: const RoundedRectangleBorder(
-              borderRadius: BorderRadius.all(Radius.circular(4)),
+        const SizedBox(height: 26),
+        SizedBox(
+          width: isDesktop ? null : double.infinity,
+          child: ElevatedButton(
+            key: const Key('landing_get_started_cta'),
+            onPressed: onGetStarted,
+            style: ElevatedButton.styleFrom(
+              backgroundColor: LandingPalette.maroon,
+              foregroundColor: Colors.white,
+              elevation: 0,
+              minimumSize: const Size(230, 52),
+              padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 16),
+              shape: const RoundedRectangleBorder(
+                borderRadius: BorderRadius.all(Radius.circular(4)),
+              ),
             ),
-          ),
-          child: Text(
-            LandingContent.ctaLabel,
-            style: LandingTypography.button(15.5),
+            child: Text(
+              LandingContent.ctaLabel,
+              style: LandingTypography.button(15.5),
+            ),
           ),
         ),
         const SizedBox(height: 12),
@@ -369,34 +344,86 @@ class _HeroSection extends StatelessWidget {
             ),
           ),
         ),
-      ],
-    );
-
-    if (isDesktop) {
-      return Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Expanded(
-            flex: 11,
-            child: Padding(
-              padding: const EdgeInsets.only(top: 10, right: 40),
-              child: copyBlock,
+        const SizedBox(height: 28),
+        const Divider(height: 1, thickness: 1, color: LandingPalette.rule),
+        const SizedBox(height: 18),
+        Text(
+          'Grounded in Indian statutory workflows',
+          style: LandingTypography.bodyStrong(
+            13,
+            color: LandingPalette.inkPrimary,
+          ),
+        ),
+        const SizedBox(height: 10),
+        ...LandingContent.heroStatutes.map(
+          (statute) => Padding(
+            padding: const EdgeInsets.only(bottom: 7),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Padding(
+                  padding: EdgeInsets.only(top: 3),
+                  child: Icon(
+                    Icons.gavel_outlined,
+                    size: 15,
+                    color: LandingPalette.maroon,
+                  ),
+                ),
+                const SizedBox(width: 9),
+                Expanded(
+                  child: Text(
+                    statute,
+                    style: LandingTypography.body(
+                      14,
+                      color: LandingPalette.inkSecondary,
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
-          const Expanded(
-            flex: 9,
-            child: CitizenBriefSpecimen(),
-          ),
-        ],
-      );
-    }
+        ),
+      ],
+    );
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        copyBlock,
-        const SizedBox(height: 32),
-        const CitizenBriefSpecimen(),
+        // Standalone authoritative serif headline across the broadsheet top
+        Text(
+          LandingContent.tagline,
+          style: LandingTypography.display(headlineSize),
+        ),
+        SizedBox(height: isDesktop ? 24 : 18),
+        const Divider(height: 1, thickness: 1.5, color: LandingPalette.navy),
+        SizedBox(height: isDesktop ? 32 : 24),
+
+        if (isDesktop)
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                flex: 5,
+                child: Padding(
+                  padding: const EdgeInsets.only(right: 40),
+                  child: actionColumn,
+                ),
+              ),
+              const Expanded(
+                flex: 7,
+                child: CitizenBriefSpecimen(),
+              ),
+            ],
+          )
+        else
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              actionColumn,
+              const SizedBox(height: 28),
+              const CitizenBriefSpecimen(),
+            ],
+          ),
       ],
     );
   }
@@ -415,7 +442,7 @@ class _ClosingActionBand extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: LandingPalette.sheet,
+        color: LandingPalette.paper,
         border: Border.all(color: LandingPalette.navy, width: 1.5),
       ),
       padding: EdgeInsets.all(isDesktop ? 36 : 24),
@@ -432,10 +459,13 @@ class _ClosingActionBand extends StatelessWidget {
                         style: LandingTypography.heading(24),
                       ),
                       const SizedBox(height: 8),
-                      Text(
-                        'Open JusLegal to analyze a dispute, look up legal terms, '
-                        'review an agreement, or draft an RTI or consumer notice.',
-                        style: LandingTypography.body(15),
+                      ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 680),
+                        child: Text(
+                          'Open JusLegal to analyze a dispute, look up legal terms, '
+                          'review an agreement, or draft an RTI or consumer notice.',
+                          style: LandingTypography.body(15),
+                        ),
                       ),
                     ],
                   ),
@@ -492,13 +522,11 @@ class _SecondarySignInLink extends StatelessWidget {
 }
 
 class _LandingFooter extends StatelessWidget {
-  final bool isDesktop;
   final double horizontalPadding;
   final VoidCallback onPrivacyTap;
   final VoidCallback onSignInTap;
 
   const _LandingFooter({
-    required this.isDesktop,
     required this.horizontalPadding,
     required this.onPrivacyTap,
     required this.onSignInTap,
@@ -507,21 +535,18 @@ class _LandingFooter extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
+      width: double.infinity,
       decoration: const BoxDecoration(
         color: LandingPalette.sheetTint,
         border: Border(
           top: BorderSide(color: LandingPalette.rule, width: 1),
         ),
       ),
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 1120),
-          child: Padding(
-            padding: EdgeInsets.symmetric(
-              horizontal: horizontalPadding,
-              vertical: 28,
-            ),
-            child: Column(
+      padding: EdgeInsets.symmetric(
+        horizontal: horizontalPadding,
+        vertical: 28,
+      ),
+      child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Wrap(
@@ -531,7 +556,7 @@ class _LandingFooter extends StatelessWidget {
                   crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
                     Text(
-                      'JusLegal — Know Your Rights. Take Action.',
+                      'JusLegal: Know Your Rights. Take Action.',
                       style: LandingTypography.bodyStrong(14),
                     ),
                     Wrap(
@@ -588,9 +613,6 @@ class _LandingFooter extends StatelessWidget {
                 ),
               ],
             ),
-          ),
-        ),
-      ),
     );
   }
 }

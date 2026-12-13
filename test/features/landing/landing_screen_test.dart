@@ -1,18 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:juslegal/core/router/app_router.dart';
 import 'package:juslegal/features/landing/screens/landing_screen.dart';
+import 'package:juslegal/features/landing/widgets/capabilities_ledger.dart';
 import 'package:juslegal/l10n/gen/app_localizations.dart';
 import 'package:juslegal/screens/auth_flow_screens.dart';
 import 'package:juslegal/services/auth_handler.dart';
 
 void main() {
-  setUpAll(() {
-    GoogleFonts.config.allowRuntimeFetching = false;
-  });
-
   Widget buildRoutedApp() {
     final notifier = RouterRefreshNotifier();
     final router = buildRouter(
@@ -29,9 +25,10 @@ void main() {
     );
   }
 
-  testWidgets('Root route renders LandingScreen with all required sections',
+  testWidgets(
+      'Root route renders LandingScreen on wide desktop with NotoSerif headline and all 7 tools',
       (tester) async {
-    tester.view.physicalSize = const Size(1280, 900);
+    tester.view.physicalSize = const Size(1440, 900);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
@@ -40,10 +37,17 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(LandingScreen), findsOneWidget);
-    expect(find.text('JusLegal'), findsWidgets);
-    expect(find.text('Know Your Rights. Take Action.'), findsOneWidget);
+    // Only masthead brand text; no redundant JusLegal eyebrow above headline
+    expect(find.text('JusLegal'), findsOneWidget);
+    expect(find.text('India\nCivic Desk'), findsNothing);
 
-    // All seven real features appear in the capabilities section
+    final headlineFinder = find.text('Know Your Rights. Take Action.');
+    expect(headlineFinder, findsOneWidget);
+    final headlineText = tester.widget<Text>(headlineFinder);
+    expect(headlineText.style?.fontFamily, 'NotoSerif');
+
+    expect(find.text('Start Your Case Review'), findsOneWidget);
+
     for (final feature in const [
       'Legal Advice',
       'Legal Terms Dictionary',
@@ -65,7 +69,7 @@ void main() {
 
   testWidgets('LandingScreen renders cleanly on mobile viewport without overflow',
       (tester) async {
-    tester.view.physicalSize = const Size(390, 844);
+    tester.view.physicalSize = const Size(375, 812);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
@@ -74,11 +78,29 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(LandingScreen), findsOneWidget);
+    expect(find.text('Start Your Case Review'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('Get Started CTA navigates from "/" to "/login"', (tester) async {
-    tester.view.physicalSize = const Size(1280, 900);
+  testWidgets('Wide 1920px desktop uses full viewport width with minimal side margins',
+      (tester) async {
+    tester.view.physicalSize = const Size(1920, 1080);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(buildRoutedApp());
+    await tester.pumpAndSettle();
+
+    final ledgerRect = tester.getRect(find.byType(CapabilitiesLedger));
+    expect(ledgerRect.left, equals(64.0));
+    expect(ledgerRect.width, equals(1792.0));
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Start Your Case Review CTA navigates from "/" to "/login"',
+      (tester) async {
+    tester.view.physicalSize = const Size(1440, 900);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);

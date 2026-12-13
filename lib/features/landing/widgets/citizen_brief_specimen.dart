@@ -1,14 +1,12 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 
 import '../models/landing_content.dart';
 import 'landing_theme.dart';
 
-/// Modernized Indian legal docket & RTI folio specimen shown in the hero.
+/// Modernized Indian legal docket & RTI folio preview shown in the hero.
 ///
-/// Hosts the page's single deliberate motion: the circular statutory ink seal
-/// settles once on initial load (respecting reduced-motion preferences).
+/// Uses neutral document iconography (no official/government seal) and renders
+/// structured legal fields in a responsive 2-column form table on wide screens.
 class CitizenBriefSpecimen extends StatefulWidget {
   const CitizenBriefSpecimen({super.key});
 
@@ -16,53 +14,8 @@ class CitizenBriefSpecimen extends StatefulWidget {
   State<CitizenBriefSpecimen> createState() => _CitizenBriefSpecimenState();
 }
 
-class _CitizenBriefSpecimenState extends State<CitizenBriefSpecimen>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _sealController;
-  late final Animation<double> _sealOpacity;
-  late final Animation<double> _sealScale;
-  bool _hasAnimated = false;
+class _CitizenBriefSpecimenState extends State<CitizenBriefSpecimen> {
   int _selectedTab = 0;
-
-  @override
-  void initState() {
-    super.initState();
-    _sealController = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 420),
-    );
-    _sealOpacity = CurvedAnimation(
-      parent: _sealController,
-      curve: Curves.easeOut,
-    );
-    _sealScale = Tween<double>(begin: 1.12, end: 1.0).animate(
-      CurvedAnimation(
-        parent: _sealController,
-        curve: Curves.easeOutCubic,
-      ),
-    );
-  }
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    if (!_hasAnimated) {
-      _hasAnimated = true;
-      final reduceMotion =
-          MediaQuery.maybeOf(context)?.disableAnimations ?? false;
-      if (reduceMotion) {
-        _sealController.value = 1.0;
-      } else {
-        _sealController.forward();
-      }
-    }
-  }
-
-  @override
-  void dispose() {
-    _sealController.dispose();
-    super.dispose();
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -84,11 +37,6 @@ class _CitizenBriefSpecimenState extends State<CitizenBriefSpecimen>
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          // Official Gazette-style double rule at top of folio
-          Container(height: 4, color: LandingPalette.navy),
-          const SizedBox(height: 2),
-          Container(height: 1.5, color: LandingPalette.maroon),
-
           // Specimen document mode toggle
           Container(
             decoration: const BoxDecoration(
@@ -97,29 +45,42 @@ class _CitizenBriefSpecimenState extends State<CitizenBriefSpecimen>
                 bottom: BorderSide(color: LandingPalette.rule, width: 1),
               ),
             ),
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
             child: Wrap(
-              spacing: 8,
-              runSpacing: 8,
+              spacing: 12,
+              runSpacing: 10,
               crossAxisAlignment: WrapCrossAlignment.center,
               alignment: WrapAlignment.spaceBetween,
               children: [
-                Text(
-                  'Sample output preview',
-                  style: LandingTypography.bodyStrong(
-                    13,
-                    color: LandingPalette.inkSecondary,
-                  ),
-                ),
                 Row(
                   mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(
+                      Icons.description_outlined,
+                      size: 18,
+                      color: LandingPalette.inkSecondary,
+                    ),
+                    const SizedBox(width: 8),
+                    Flexible(
+                      child: Text(
+                        'Sample Output Preview',
+                        style: LandingTypography.bodyStrong(
+                          13.5,
+                          color: LandingPalette.inkSecondary,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
                   children: [
                     _SpecimenTabButton(
                       label: 'Case Brief',
                       selected: _selectedTab == 0,
                       onTap: () => setState(() => _selectedTab = 0),
                     ),
-                    const SizedBox(width: 6),
                     _SpecimenTabButton(
                       label: 'RTI Draft',
                       selected: _selectedTab == 1,
@@ -131,93 +92,79 @@ class _CitizenBriefSpecimenState extends State<CitizenBriefSpecimen>
             ),
           ),
 
-          // Folio body with official seal stamp in the top-right corner
+          // Folio header & structured form grid
           Padding(
-            padding: const EdgeInsets.all(22),
-            child: Stack(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Positioned(
-                  top: 0,
-                  right: 0,
-                  child: FadeTransition(
-                    opacity: _sealOpacity,
-                    child: ScaleTransition(
-                      scale: _sealScale,
-                      child: const _StatutorySealMark(),
-                    ),
+                Text(
+                  docketHeading,
+                  style: LandingTypography.heading(20),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  statutoryNote,
+                  style: LandingTypography.bodyStrong(
+                    13.5,
+                    color: LandingPalette.maroon,
                   ),
                 ),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.only(right: 84),
-                      child: Text(
-                        docketHeading,
-                        style: LandingTypography.heading(19),
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    Padding(
-                      padding: const EdgeInsets.only(right: 84),
-                      child: Text(
-                        statutoryNote,
-                        style: LandingTypography.bodyStrong(
-                          13,
-                          color: LandingPalette.maroon,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 16),
-                    const Divider(height: 1, thickness: 1, color: LandingPalette.navy),
-                    const SizedBox(height: 14),
-                    ...List.generate(fields.length, (index) {
-                      final item = fields[index];
-                      final isLast = index == fields.length - 1;
-                      return Container(
-                        padding: EdgeInsets.only(
-                          top: index == 0 ? 0 : 12,
-                          bottom: isLast ? 0 : 12,
-                        ),
-                        decoration: isLast
-                            ? null
-                            : const BoxDecoration(
-                                border: Border(
-                                  bottom: BorderSide(
-                                    color: LandingPalette.rule,
-                                    width: 1,
+                const SizedBox(height: 18),
+                const Divider(
+                  height: 1,
+                  thickness: 1,
+                  color: LandingPalette.navy,
+                ),
+                LayoutBuilder(
+                  builder: (context, constraints) {
+                    final useTwoColumns = constraints.maxWidth >= 520;
+                    if (!useTwoColumns) {
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: List.generate(fields.length, (index) {
+                          final item = fields[index];
+                          final isLast = index == fields.length - 1;
+                          return Container(
+                            padding: const EdgeInsets.symmetric(vertical: 14),
+                            decoration: isLast
+                                ? null
+                                : const BoxDecoration(
+                                    border: Border(
+                                      bottom: BorderSide(
+                                        color: LandingPalette.rule,
+                                        width: 1,
+                                      ),
+                                    ),
                                   ),
-                                ),
-                              ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              item.label,
-                              style: LandingTypography.bodyStrong(
-                                12,
-                                color: LandingPalette.inkMuted,
-                              ),
-                            ),
-                            const SizedBox(height: 3),
-                            Text(
-                              item.value,
-                              style: LandingTypography.body(
-                                14,
-                                color: LandingPalette.inkPrimary,
-                              ),
-                            ),
-                          ],
-                        ),
+                            child: _DocketFieldCell(item: item),
+                          );
+                        }),
                       );
-                    }),
-                  ],
+                    }
+
+                    // 2x2 tabular legal form grid
+                    return Column(
+                      children: [
+                        _DocketGridRow(
+                          left: fields[0],
+                          right: fields[1],
+                          showBottomBorder: true,
+                        ),
+                        _DocketGridRow(
+                          left: fields[2],
+                          right: fields[3],
+                          showBottomBorder: false,
+                        ),
+                      ],
+                    );
+                  },
                 ),
               ],
             ),
           ),
 
-          // Bottom civic stamp bar
+          // Bottom bilingual & PDF note
           Container(
             decoration: const BoxDecoration(
               color: LandingPalette.sheetTint,
@@ -225,11 +172,11 @@ class _CitizenBriefSpecimenState extends State<CitizenBriefSpecimen>
                 top: BorderSide(color: LandingPalette.rule, width: 1),
               ),
             ),
-            padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 11),
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
             child: Row(
               children: [
                 const Icon(
-                  Icons.verified_outlined,
+                  Icons.check_circle_outline,
                   size: 16,
                   color: LandingPalette.maroon,
                 ),
@@ -238,7 +185,7 @@ class _CitizenBriefSpecimenState extends State<CitizenBriefSpecimen>
                   child: Text(
                     'Includes English & Hindi support plus exportable PDF drafts.',
                     style: LandingTypography.body(
-                      12.5,
+                      13,
                       color: LandingPalette.inkSecondary,
                     ),
                   ),
@@ -248,6 +195,85 @@ class _CitizenBriefSpecimenState extends State<CitizenBriefSpecimen>
           ),
         ],
       ),
+    );
+  }
+}
+
+class _DocketGridRow extends StatelessWidget {
+  final DocketSpecimenField left;
+  final DocketSpecimenField right;
+  final bool showBottomBorder;
+
+  const _DocketGridRow({
+    required this.left,
+    required this.right,
+    required this.showBottomBorder,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: showBottomBorder
+          ? const BoxDecoration(
+              border: Border(
+                bottom: BorderSide(color: LandingPalette.rule, width: 1),
+              ),
+            )
+          : null,
+      child: IntrinsicHeight(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Expanded(
+              child: Container(
+                padding: const EdgeInsets.fromLTRB(0, 16, 18, 16),
+                decoration: const BoxDecoration(
+                  border: Border(
+                    right: BorderSide(color: LandingPalette.rule, width: 1),
+                  ),
+                ),
+                child: _DocketFieldCell(item: left),
+              ),
+            ),
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(18, 16, 0, 16),
+                child: _DocketFieldCell(item: right),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _DocketFieldCell extends StatelessWidget {
+  final DocketSpecimenField item;
+
+  const _DocketFieldCell({required this.item});
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          item.label,
+          style: LandingTypography.bodyStrong(
+            12,
+            color: LandingPalette.inkMuted,
+          ),
+        ),
+        const SizedBox(height: 4),
+        Text(
+          item.value,
+          style: LandingTypography.body(
+            14,
+            color: LandingPalette.inkPrimary,
+          ),
+        ),
+      ],
     );
   }
 }
@@ -268,7 +294,7 @@ class _SpecimenTabButton extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
         decoration: BoxDecoration(
           color: selected ? LandingPalette.navy : LandingPalette.sheet,
           border: Border.all(
@@ -286,79 +312,4 @@ class _SpecimenTabButton extends StatelessWidget {
       ),
     );
   }
-}
-
-/// Minimal geometric ink-stamp seal evoking Indian civic & judicial stamps.
-class _StatutorySealMark extends StatelessWidget {
-  const _StatutorySealMark();
-
-  @override
-  Widget build(BuildContext context) {
-    return Semantics(
-      excludeSemantics: true,
-      child: SizedBox(
-        width: 72,
-        height: 72,
-        child: CustomPaint(
-          painter: _SealPainter(),
-          child: Center(
-            child: Transform.rotate(
-              angle: -0.14,
-              child: Text(
-                'India\nCivic Desk',
-                textAlign: TextAlign.center,
-                style: LandingTypography.bodyStrong(
-                  9.5,
-                  color: LandingPalette.maroon,
-                ).copyWith(height: 1.15),
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _SealPainter extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-    final center = Offset(size.width / 2, size.height / 2);
-    final outerRadius = size.width / 2 - 2;
-    final innerRadius = outerRadius - 6;
-
-    final outerPaint = Paint()
-      ..color = LandingPalette.maroon.withValues(alpha: 0.78)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.6;
-
-    final innerPaint = Paint()
-      ..color = LandingPalette.maroon.withValues(alpha: 0.52)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.0;
-
-    canvas.drawCircle(center, outerRadius, outerPaint);
-    canvas.drawCircle(center, innerRadius, innerPaint);
-
-    // 12 radial tick marks inspired by an official docket stamp
-    final tickPaint = Paint()
-      ..color = LandingPalette.maroon.withValues(alpha: 0.55)
-      ..strokeWidth = 1.1;
-
-    for (var i = 0; i < 12; i++) {
-      final angle = (i * math.pi * 2) / 12;
-      final start = Offset(
-        center.dx + (innerRadius + 1) * math.cos(angle),
-        center.dy + (innerRadius + 1) * math.sin(angle),
-      );
-      final end = Offset(
-        center.dx + (outerRadius - 1) * math.cos(angle),
-        center.dy + (outerRadius - 1) * math.sin(angle),
-      );
-      canvas.drawLine(start, end, tickPaint);
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }

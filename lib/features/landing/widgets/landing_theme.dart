@@ -1,13 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:juslegal/core/core.dart';
 
 /// Editorial palette & typography scoped to the public landing page.
 ///
-/// Reuses [AppColors.deepNavy] and [GoogleFonts.plusJakartaSans] from the core
-/// app theme for brand continuity, while pairing them with crisp archival
-/// legal-paper surfaces, Judicial Maroon ([maroon]) as the single confident
-/// accent, and [GoogleFonts.libreBaskerville] for statutory headline authority.
+/// Reuses [AppColors.deepNavy] from the core app theme for brand continuity,
+/// paired with crisp archival legal-paper surfaces, Judicial Maroon ([maroon])
+/// as the single confident accent, bundled `NotoSerif` for official record
+/// headings, and bundled `IBMPlexSans` for legible body & UI text.
 class LandingPalette {
   LandingPalette._();
 
@@ -37,18 +36,28 @@ class LandingPalette {
 class LandingTypography {
   LandingTypography._();
 
+  static const String _serifFamily = 'NotoSerif';
+  static const List<String> _serifFallback = ['Georgia', 'Times New Roman', 'serif'];
+
+  static const String _sansFamily = 'IBMPlexSans';
+  static const List<String> _sansFallback = ['NotoSansDevanagari', 'sans-serif'];
+
   static TextStyle display(double size, {Color color = LandingPalette.inkPrimary}) {
-    return GoogleFonts.libreBaskerville(
+    return TextStyle(
+      fontFamily: _serifFamily,
+      fontFamilyFallback: _serifFallback,
       fontSize: size,
       fontWeight: FontWeight.w700,
-      height: 1.16,
-      letterSpacing: -0.3,
+      height: 1.14,
+      letterSpacing: -0.25,
       color: color,
     );
   }
 
   static TextStyle heading(double size, {Color color = LandingPalette.inkPrimary}) {
-    return GoogleFonts.libreBaskerville(
+    return TextStyle(
+      fontFamily: _serifFamily,
+      fontFamilyFallback: _serifFallback,
       fontSize: size,
       fontWeight: FontWeight.w700,
       height: 1.24,
@@ -57,7 +66,9 @@ class LandingTypography {
   }
 
   static TextStyle subheading(double size, {Color color = LandingPalette.inkPrimary}) {
-    return GoogleFonts.plusJakartaSans(
+    return TextStyle(
+      fontFamily: _sansFamily,
+      fontFamilyFallback: _sansFallback,
       fontSize: size,
       fontWeight: FontWeight.w700,
       height: 1.3,
@@ -66,7 +77,9 @@ class LandingTypography {
   }
 
   static TextStyle body(double size, {Color color = LandingPalette.inkSecondary}) {
-    return GoogleFonts.plusJakartaSans(
+    return TextStyle(
+      fontFamily: _sansFamily,
+      fontFamilyFallback: _sansFallback,
       fontSize: size,
       fontWeight: FontWeight.w400,
       height: 1.6,
@@ -75,7 +88,9 @@ class LandingTypography {
   }
 
   static TextStyle bodyStrong(double size, {Color color = LandingPalette.inkPrimary}) {
-    return GoogleFonts.plusJakartaSans(
+    return TextStyle(
+      fontFamily: _sansFamily,
+      fontFamilyFallback: _sansFallback,
       fontSize: size,
       fontWeight: FontWeight.w600,
       height: 1.5,
@@ -84,7 +99,9 @@ class LandingTypography {
   }
 
   static TextStyle button(double size, {Color color = Colors.white}) {
-    return GoogleFonts.plusJakartaSans(
+    return TextStyle(
+      fontFamily: _sansFamily,
+      fontFamilyFallback: _sansFallback,
       fontSize: size,
       fontWeight: FontWeight.w700,
       height: 1.2,

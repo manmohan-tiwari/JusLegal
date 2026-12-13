@@ -45,9 +45,15 @@ class LandingContent {
       'AI-powered legal clarity and document drafting for Indian citizens — '
       'from consumer disputes and RTI filings to reviewing contracts before you sign.';
 
-  static const String ctaLabel = 'Get Started — Sign In';
+  static const String ctaLabel = 'Start Your Case Review';
   static const String ctaHelper =
-      'Sign in with email, mobile, Google, or explore as a guest on the next screen.';
+      'Sign in with email, mobile, Google, or continue as a guest.';
+
+  static const List<String> heroStatutes = [
+    'Consumer Protection Act, 2019',
+    'Right to Information Act, 2005',
+    'RERA, Tenancy & Banking Ombudsman',
+  ];
 
   static const List<DocketSpecimenField> caseBriefFields = [
     DocketSpecimenField(
