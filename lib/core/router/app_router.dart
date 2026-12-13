@@ -3,6 +3,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:go_router/go_router.dart';
 import 'package:juslegal/l10n/gen/app_localizations.dart';
 
+import '../../features/landing/screens/landing_screen.dart';
 import '../../models/legal_result_model.dart';
 import '../../services/auth_handler.dart';
 import '../../screens/auth_flow_screens.dart';
@@ -26,6 +27,7 @@ class RouterRefreshNotifier extends ChangeNotifier {
 }
 
 class AppRouteNames {
+  static const String landing = 'landing';
   static const String login = 'login';
   static const String welcome = 'welcome';
   static const String emailAuth = 'emailAuth';
@@ -109,6 +111,12 @@ GoRouter buildRouter({
       ),
       GoRoute(
         path: '/',
+        name: AppRouteNames.landing,
+        pageBuilder: (context, state) =>
+            _buildFadeSlidePage(state, const LandingScreen()),
+      ),
+      GoRoute(
+        path: '/welcome',
         name: AppRouteNames.welcome,
         pageBuilder: (context, state) =>
             _buildFadeSlidePage(state, const WelcomeScreen()),
