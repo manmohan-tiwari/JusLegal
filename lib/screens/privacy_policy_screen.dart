@@ -146,15 +146,15 @@ class _PrivacyPolicyScreenState extends ConsumerState<PrivacyPolicyScreen> {
                     Container(
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
-                        color: AppColors.mustardGold.withValues(alpha: 0.20),
-                        borderRadius: BorderRadius.circular(12),
+                        color: Colors.white.withValues(alpha: 0.12),
+                        borderRadius: BorderRadius.circular(10),
                         border: Border.all(
-                          color: AppColors.mustardGold.withValues(alpha: 0.4),
+                          color: Colors.white.withValues(alpha: 0.24),
                         ),
                       ),
                       child: const Icon(
                         Icons.privacy_tip_outlined,
-                        color: AppColors.mustardGold,
+                        color: Colors.white,
                         size: 26,
                       ),
                     ),
@@ -405,8 +405,8 @@ class _PrivacyPolicyScreenState extends ConsumerState<PrivacyPolicyScreen> {
         Switch(
           value: value,
           onChanged: onChanged,
-          activeThumbColor: AppColors.deepNavy,
-          activeTrackColor: AppColors.mustardGold,
+          activeThumbColor: Colors.white,
+          activeTrackColor: AppColors.maroon,
         ),
       ],
     );

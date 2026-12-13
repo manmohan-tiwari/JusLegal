@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:juslegal/l10n/gen/app_localizations.dart';
 
 import 'package:juslegal/core/core.dart';
@@ -362,9 +361,11 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
                       Expanded(
                         child: Text(
                           l10n.verifyYourNumber,
-                          style: GoogleFonts.plusJakartaSans(
+                          style: const TextStyle(
+                            fontFamily: 'NotoSerif',
+                            fontFamilyFallback: ['Georgia', 'Times New Roman', 'serif'],
                             fontSize: 26,
-                            fontWeight: FontWeight.w800,
+                            fontWeight: FontWeight.w700,
                             color: AppColors.deepNavy,
                           ),
                         ),
@@ -409,9 +410,10 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
                                     FilteringTextInputFormatter.digitsOnly,
                                     LengthLimitingTextInputFormatter(1),
                                   ],
-                                  style: GoogleFonts.plusJakartaSans(
+                                  style: const TextStyle(
+                                    fontFamily: 'IBMPlexSans',
                                     fontSize: 22,
-                                    fontWeight: FontWeight.w800,
+                                    fontWeight: FontWeight.w700,
                                     color: AppColors.deepNavy,
                                   ),
                                   decoration: InputDecoration(
@@ -487,10 +489,10 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
                     style: ElevatedButton.styleFrom(
                       minimumSize: const Size(double.infinity, 52),
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(8),
                       ),
-                      backgroundColor: AppColors.mustardGold,
-                      foregroundColor: AppColors.deepNavy,
+                      backgroundColor: AppColors.maroon,
+                      foregroundColor: Colors.white,
                       elevation: 0,
                     ),
                     child: _isSubmitting
@@ -499,15 +501,15 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
                             width: 20,
                             child: CircularProgressIndicator(
                               strokeWidth: 2,
-                              color: AppColors.deepNavy,
+                              color: Colors.white,
                             ),
                           )
                         : Text(
                             l10n.verifyOtp,
                             style: const TextStyle(
                               fontSize: 16,
-                              fontWeight: FontWeight.w800,
-                              color: AppColors.deepNavy,
+                              fontWeight: FontWeight.w700,
+                              color: Colors.white,
                             ),
                           ),
                   ),
@@ -608,7 +610,7 @@ class OtpPasteButton extends StatelessWidget {
       icon: const Icon(Icons.content_paste_rounded, size: 18),
       label: const Text('Paste'),
       style: TextButton.styleFrom(
-        foregroundColor: AppColors.legalGold,
+        foregroundColor: AppColors.maroon,
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       ),
     );

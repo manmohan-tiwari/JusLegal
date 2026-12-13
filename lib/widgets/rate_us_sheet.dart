@@ -215,8 +215,8 @@ class _RateUsSheetState extends ConsumerState<RateUsSheet> {
             ElevatedButton(
               onPressed: _isSubmitting ? null : _handleRatingSubmit,
               style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.mustardGold,
-                foregroundColor: AppColors.deepNavy,
+                backgroundColor: AppColors.maroon,
+                foregroundColor: Colors.white,
                 padding: const EdgeInsets.symmetric(vertical: 14),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(AppTheme.radiusM),

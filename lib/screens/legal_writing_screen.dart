@@ -585,18 +585,19 @@ class _LegalWritingScreenState extends ConsumerState<LegalWritingScreen> {
                                             padding: const EdgeInsets.symmetric(
                                                 horizontal: 8, vertical: 3),
                                             decoration: BoxDecoration(
-                                              color: AppColors.paleYellow,
+                                              color: AppColors.maroonTint,
                                               borderRadius:
                                                   BorderRadius.circular(6),
                                               border: Border.all(
-                                                  color: const Color(0xFFF3DE9C)),
+                                                  color: AppColors.maroon
+                                                      .withValues(alpha: 0.25)),
                                             ),
                                             child: Text(
                                               t['category'] as String,
                                               style: const TextStyle(
                                                 fontSize: 10.5,
-                                                fontWeight: FontWeight.w800,
-                                                color: Color(0xFF8C5B00),
+                                                fontWeight: FontWeight.w700,
+                                                color: AppColors.maroon,
                                               ),
                                             ),
                                           ),

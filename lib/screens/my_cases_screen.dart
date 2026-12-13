@@ -276,8 +276,8 @@ class _CaseCard extends StatelessWidget {
         );
       case 'Pending':
         return (
-          bg: AppColors.paleYellow,
-          text: const Color(0xFF8C5B00),
+          bg: AppColors.maroonTint,
+          text: AppColors.maroon,
           border: const Color(0xFFF3DE9C),
         );
       default:

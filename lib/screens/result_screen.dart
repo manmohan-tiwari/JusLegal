@@ -41,9 +41,9 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
     final chip = Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       decoration: BoxDecoration(
-        color: AppColors.paleYellow,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xFFF3DE9C)),
+        color: AppColors.maroonTint,
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: AppColors.maroon.withValues(alpha: 0.25)),
       ),
       child: Text(
         displayText,

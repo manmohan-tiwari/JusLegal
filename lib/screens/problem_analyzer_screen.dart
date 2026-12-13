@@ -562,23 +562,23 @@ class _ProblemAnalyzerScreenState extends ConsumerState<ProblemAnalyzerScreen> {
                             color: AppColors.deepNavy,
                           ),
                         )
-                      : const Icon(Icons.gavel_rounded, color: AppColors.deepNavy),
+                      : const Icon(Icons.gavel_rounded, color: Colors.white),
                   label: Text(
                     _isAnalyzing
                         ? 'Analyzing Legal Rights & Sections...'
                         : 'Get Legal Solution & Action Plan',
                     style: const TextStyle(
                       fontSize: 15,
-                      fontWeight: FontWeight.w800,
-                      color: AppColors.deepNavy,
+                      fontWeight: FontWeight.w700,
+                      color: Colors.white,
                     ),
                   ),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.mustardGold,
-                    foregroundColor: AppColors.deepNavy,
+                    backgroundColor: AppColors.maroon,
+                    foregroundColor: Colors.white,
                     elevation: 0,
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(8),
                     ),
                   ),
                 ),

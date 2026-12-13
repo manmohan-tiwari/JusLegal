@@ -13,6 +13,22 @@ class SectionLabel extends StatelessWidget {
     this.showDivider = false,
   });
 
+  String _formatHeading(String raw) {
+    final trimmed = raw.trim();
+    if (trimmed.isEmpty) return trimmed;
+    final hasLowercase = RegExp(r'[a-z]').hasMatch(trimmed);
+    if (hasLowercase) return trimmed;
+    const smallWords = {'and', 'of', 'the', 'for', 'in', 'to', 'with'};
+    final words = trimmed.split(RegExp(r'\s+'));
+    return List.generate(words.length, (index) {
+      final word = words[index];
+      if (word == 'AI' || word == 'RTI') return word;
+      final lower = word.toLowerCase();
+      if (index > 0 && smallWords.contains(lower)) return lower;
+      return lower[0].toUpperCase() + lower.substring(1);
+    }).join(' ');
+  }
+
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -25,32 +41,22 @@ class SectionLabel extends StatelessWidget {
               Text(
                 number!,
                 style: const TextStyle(
-                  color: AppColors.mustardGold,
-                  fontSize: 12,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: 0.8,
-                ),
-              ),
-              const SizedBox(width: 8),
-            ] else ...[
-              Container(
-                width: 4,
-                height: 14,
-                decoration: BoxDecoration(
-                  color: AppColors.mustardGold,
-                  borderRadius: BorderRadius.circular(2),
+                  color: AppColors.maroon,
+                  fontSize: 13,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
               const SizedBox(width: 8),
             ],
             Expanded(
               child: Text(
-                title.toUpperCase(),
+                _formatHeading(title),
                 style: const TextStyle(
+                  fontFamily: 'NotoSerif',
+                  fontFamilyFallback: ['Georgia', 'Times New Roman', 'serif'],
                   color: AppColors.deepNavy,
-                  fontSize: 12,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: 1.1,
+                  fontSize: 17,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
             ),
@@ -68,4 +74,3 @@ class SectionLabel extends StatelessWidget {
     );
   }
 }
-

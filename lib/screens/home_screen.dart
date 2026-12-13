@@ -5,7 +5,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:juslegal/l10n/gen/app_localizations.dart';
 
 
@@ -312,25 +311,20 @@ class _HomeContent extends StatelessWidget {
         ),
         const SizedBox(height: 24),
 
-        // -- 3 Action Power Hubs ---------------------------
-        _SectionLabel('CORE LEGAL HUBS'),
-        const SizedBox(height: 4),
-        Padding(
-          padding: const EdgeInsets.only(left: 11),
-          child: Text(
-            'Draft court documents, audit agreements, or resolve legal disputes with AI.',
-            style: const TextStyle(
-              color: Color(0xFF6B7280),
-              fontSize: 12,
-              fontWeight: FontWeight.w400,
-            ).copyWith(
-              color: AppColors.textSecondary,
-            ),
+        // -- Core Legal Hubs --------------------------------
+        const _SectionLabel('Core Legal Hubs'),
+        const SizedBox(height: 6),
+        const Text(
+          'Draft court documents, audit agreements, or resolve legal disputes with AI.',
+          style: TextStyle(
+            color: AppColors.textSecondary,
+            fontSize: 13.5,
+            fontWeight: FontWeight.w400,
           ),
         ),
-        const SizedBox(height: 14),
+        const SizedBox(height: 16),
         _ThreeActionHubs(isDesktop: isDesktop),
-        const SizedBox(height: 28),
+        const SizedBox(height: 32),
 
         // -- High-Impact Legal Categories ------------------
         _SectionLabel(l10n.exploreLegalCategories),
@@ -374,35 +368,23 @@ class _HomeContent extends StatelessWidget {
         Center(
           child: TextButton(
             onPressed: () => context.go('/home/analyzer'),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(l10n.showAllCategories),
-                const SizedBox(width: 4),
-                const Icon(Icons.arrow_forward_rounded, size: 18),
-              ],
-            ),
+            child: Text(l10n.showAllCategories),
           ),
         ),
 
         // -- AI Chat & Analysis Tools ----------------------
         SizedBox(height: isDesktop ? 32 : 28),
         _SectionLabel(l10n.aiChatLegalQueriesAndAnalysis),
-        const SizedBox(height: 4),
-        Padding(
-          padding: const EdgeInsets.only(left: 11),
-          child: Text(
-            l10n.instantAIPoweredLegalGuidanceAtYourFingertips,
-            style: const TextStyle(
-              color: Color(0xFF6B7280),
-              fontSize: 12,
-              fontWeight: FontWeight.w400,
-            ).copyWith(
-              color: AppColors.textSecondary,
-            ),
+        const SizedBox(height: 6),
+        Text(
+          l10n.instantAIPoweredLegalGuidanceAtYourFingertips,
+          style: const TextStyle(
+            color: AppColors.textSecondary,
+            fontSize: 13.5,
+            fontWeight: FontWeight.w400,
           ),
         ),
-        const SizedBox(height: 14),
+        const SizedBox(height: 16),
         AppAnimations.fadeSlideIn(
           _AiToolsGrid(tools: aiChatTools, isDesktop: isDesktop),
           delay: const Duration(milliseconds: 50),
@@ -411,21 +393,16 @@ class _HomeContent extends StatelessWidget {
         // -- Documents & Contracts Tools -------------------
         SizedBox(height: isDesktop ? 32 : 28),
         _SectionLabel(l10n.documentsAndContracts),
-        const SizedBox(height: 4),
-        Padding(
-          padding: const EdgeInsets.only(left: 11),
-          child: Text(
-            l10n.generateReviewAndNegotiateLegalDocumentsWithAI,
-            style: const TextStyle(
-              color: Color(0xFF6B7280),
-              fontSize: 12,
-              fontWeight: FontWeight.w400,
-            ).copyWith(
-              color: AppColors.textSecondary,
-            ),
+        const SizedBox(height: 6),
+        Text(
+          l10n.generateReviewAndNegotiateLegalDocumentsWithAI,
+          style: const TextStyle(
+            color: AppColors.textSecondary,
+            fontSize: 13.5,
+            fontWeight: FontWeight.w400,
           ),
         ),
-        const SizedBox(height: 14),
+        const SizedBox(height: 16),
         AppAnimations.fadeSlideIn(
           _AiToolsGrid(tools: documentTools, isDesktop: isDesktop),
           delay: const Duration(milliseconds: 90),
@@ -487,10 +464,10 @@ class _AiToolCard extends StatelessWidget {
   const _AiToolCard({required this.tool, required this.onTap});
 
   Color get _accentColor =>
-      tool.category == 'documents' ? AppColors.mustardGold : AppColors.slateBlue;
+      tool.category == 'documents' ? AppColors.maroon : AppColors.slateBlue;
 
   Color get _iconBg => tool.category == 'documents'
-      ? AppColors.paleYellow
+      ? AppColors.maroonTint
       : AppColors.paleBlue;
 
   @override
@@ -567,39 +544,14 @@ class _AiToolCard extends StatelessWidget {
                 ),
               ),
 
-              // Bottom arrow chip
-              const SizedBox(height: 10),
-              Align(
-                alignment: Alignment.centerRight,
-                child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                  decoration: BoxDecoration(
-                    color: Colors.transparent,
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        'Open',
-                        style: TextStyle(
-                          color: _accentColor,
-                          fontSize: 11,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                      const SizedBox(width: 2),
-                      AnimatedSlide(
-                        duration: const Duration(milliseconds: 180),
-                        offset: isRevealed ? const Offset(0.25, 0) : Offset.zero,
-                        child: Icon(
-                          Icons.arrow_forward_rounded,
-                          size: 12,
-                          color: _accentColor,
-                        ),
-                      ),
-                    ],
-                  ),
+              // Action link
+              const SizedBox(height: 12),
+              Text(
+                'Open',
+                style: TextStyle(
+                  color: _accentColor,
+                  fontSize: 13,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
             ],
@@ -621,8 +573,8 @@ class _HeroSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final horizontalPadding = isDesktop ? 48.0 : 24.0;
-    final verticalPadding = isDesktop ? 44.0 : 30.0;
+    final horizontalPadding = isDesktop ? 44.0 : 22.0;
+    final verticalPadding = isDesktop ? 40.0 : 28.0;
 
     return Container(
       width: double.infinity,
@@ -632,38 +584,10 @@ class _HeroSection extends StatelessWidget {
       ),
       decoration: BoxDecoration(
         color: AppColors.deepNavy,
-        borderRadius: BorderRadius.circular(AppTheme.radiusL),
-        boxShadow: const [
-          BoxShadow(
-            color: AppColors.shadowStrong,
-            blurRadius: 20,
-            offset: Offset(0, 8),
-          ),
-        ],
+        borderRadius: BorderRadius.circular(AppTheme.radiusM),
+        border: Border.all(color: AppColors.deepNavyDark, width: 1),
       ),
-      child: isDesktop
-          ? Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Expanded(
-                  flex: 6,
-                  child: _HeroContent(isDesktop: true),
-                ),
-                const SizedBox(width: 32),
-                Expanded(
-                  flex: 4,
-                  child: _LegalOfficeIllustration(height: 248),
-                ),
-              ],
-            )
-          : Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: const [
-                _HeroContent(isDesktop: false),
-                SizedBox(height: 24),
-                _LegalOfficeIllustration(height: 156),
-              ],
-            ),
+      child: _HeroContent(isDesktop: isDesktop),
     );
   }
 }
@@ -677,175 +601,70 @@ class _HeroContent extends StatelessWidget {
   Widget build(BuildContext context) {
     final screenWidth = MediaQuery.sizeOf(context).width;
     final compactMobile = !isDesktop && screenWidth <= 360;
-    final headlineStyle = GoogleFonts.plusJakartaSans(
+    final headlineStyle = TextStyle(
+      fontFamily: 'NotoSerif',
+      fontFamilyFallback: const ['Georgia', 'Times New Roman', 'serif'],
       color: Colors.white,
-      fontSize: isDesktop ? 38 : (compactMobile ? 26 : 30),
-      fontWeight: FontWeight.w800,
-      height: 1.2,
-      letterSpacing: -0.01,
+      fontSize: isDesktop ? 36 : (compactMobile ? 25 : 29),
+      fontWeight: FontWeight.w700,
+      height: 1.18,
+      letterSpacing: -0.2,
     );
-    final bodyStyle = GoogleFonts.plusJakartaSans(
+    final bodyStyle = TextStyle(
+      fontFamily: 'IBMPlexSans',
+      fontFamilyFallback: const ['NotoSansDevanagari', 'sans-serif'],
       color: AppColors.paleBlue,
-      fontSize: compactMobile ? 13 : 14,
+      fontSize: compactMobile ? 13.5 : 15,
       fontWeight: FontWeight.w400,
-      height: 1.5,
+      height: 1.55,
     );
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(
-          'Navigate Indian Law\nwith Confidence',
-          style: headlineStyle,
+        ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 680),
+          child: Text(
+            'Navigate Indian Law with Confidence',
+            style: headlineStyle,
+          ),
         ),
         SizedBox(height: compactMobile ? 10 : 12),
-        Text(
-          'Clear, AI-powered legal guidance and practical next steps for the moments that matter.',
-          style: bodyStyle,
+        ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 620),
+          child: Text(
+            'Clear, AI-powered legal guidance and practical next steps for the moments that matter.',
+            style: bodyStyle,
+          ),
         ),
-        SizedBox(height: compactMobile ? 18 : 20),
+        SizedBox(height: compactMobile ? 18 : 22),
         SizedBox(
-          width: isDesktop ? 220 : double.infinity,
+          width: isDesktop ? null : double.infinity,
           child: ElevatedButton(
             onPressed: () => context.go('/home/analyzer'),
             style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.mustardGold,
-              foregroundColor: AppColors.deepNavy,
+              backgroundColor: AppColors.maroon,
+              foregroundColor: Colors.white,
               elevation: 0,
-              minimumSize: const Size.fromHeight(50),
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+              minimumSize: const Size(210, 50),
+              padding: const EdgeInsets.symmetric(horizontal: 26, vertical: 14),
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(AppTheme.radiusM),
+                borderRadius: BorderRadius.circular(AppTheme.radiusS),
               ),
-              textStyle: GoogleFonts.plusJakartaSans(
+              textStyle: const TextStyle(
+                fontFamily: 'IBMPlexSans',
                 fontSize: 15,
                 fontWeight: FontWeight.w700,
+                color: Colors.white,
               ),
             ),
-            child: const Text('Get Started'),
+            child: const Text('Start Case Analysis'),
           ),
         ),
       ],
     );
   }
-}
-
-/// A code-native legal office illustration so the hero remains sharp on web,
-/// mobile, and high-density screens without loading a bitmap at runtime.
-class _LegalOfficeIllustration extends StatelessWidget {
-  final double height;
-
-  const _LegalOfficeIllustration({required this.height});
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      height: height,
-      width: double.infinity,
-      child: CustomPaint(
-        painter: _LegalOfficePainter(),
-      ),
-    );
-  }
-}
-
-class _LegalOfficePainter extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-    final darkNavy = Paint()..color = const Color(0xFF0F1E33);
-    const gold = AppColors.mustardGold;
-    final glass = Paint()..color = Colors.white.withValues(alpha: 0.12);
-    final light = Paint()..color = Colors.white.withValues(alpha: 0.85);
-    final accentBlue = Paint()..color = AppColors.navyBlue;
-
-    canvas.drawRRect(
-        RRect.fromRectAndRadius(Offset.zero & size, const Radius.circular(8)),
-        glass);
-    // Window grid and warm office desk.
-    final window = Rect.fromLTWH(size.width * .12, size.height * .08,
-        size.width * .76, size.height * .54);
-    canvas.drawRRect(
-        RRect.fromRectAndRadius(window, const Radius.circular(6)), darkNavy);
-    for (var x = window.left + window.width / 3;
-        x < window.right;
-        x += window.width / 3) {
-      canvas.drawRect(Rect.fromLTWH(x, window.top, 2, window.height), glass);
-    }
-    canvas.drawRect(
-        Rect.fromLTWH(
-            window.left, window.top + window.height * .52, window.width, 2),
-        glass);
-    canvas.drawRRect(
-        RRect.fromRectAndRadius(
-            Rect.fromLTWH(size.width * .08, size.height * .72, size.width * .84,
-                size.height * .12),
-            const Radius.circular(4)),
-        light);
-    canvas.drawRect(
-        Rect.fromLTWH(
-            size.width * .19, size.height * .82, 8, size.height * .13),
-        darkNavy);
-    canvas.drawRect(
-        Rect.fromLTWH(
-            size.width * .79, size.height * .82, 8, size.height * .13),
-        darkNavy);
-    // Justice scales on the desk in Mustard Gold.
-    final center = Offset(size.width * .50, size.height * .64);
-    final stroke = Paint()
-      ..color = gold
-      ..strokeWidth = 3.5
-      ..style = PaintingStyle.stroke
-      ..strokeCap = StrokeCap.round;
-    canvas.drawLine(
-        center, Offset(center.dx, center.dy + size.height * .12), stroke);
-    canvas.drawLine(Offset(center.dx - size.width * .19, center.dy),
-        Offset(center.dx + size.width * .19, center.dy), stroke);
-    canvas.drawLine(
-        Offset(center.dx - size.width * .13, center.dy),
-        Offset(center.dx - size.width * .18, center.dy + size.height * .10),
-        stroke);
-    canvas.drawLine(
-        Offset(center.dx + size.width * .13, center.dy),
-        Offset(center.dx + size.width * .18, center.dy + size.height * .10),
-        stroke);
-    canvas.drawArc(
-        Rect.fromCenter(
-            center: Offset(
-                center.dx - size.width * .18, center.dy + size.height * .10),
-            width: size.width * .16,
-            height: size.height * .08),
-        0,
-        3.14,
-        false,
-        stroke);
-    canvas.drawArc(
-        Rect.fromCenter(
-            center: Offset(
-                center.dx + size.width * .18, center.dy + size.height * .10),
-            width: size.width * .16,
-            height: size.height * .08),
-        0,
-        3.14,
-        false,
-        stroke);
-    // Blue accent details
-    for (final offset in [
-      Offset(size.width * .09, size.height * .67),
-      Offset(size.width * .14, size.height * .60),
-      Offset(size.width * .05, size.height * .58)
-    ]) {
-      canvas.drawOval(
-          Rect.fromCenter(
-              center: offset,
-              width: size.width * .12,
-              height: size.height * .06),
-          accentBlue);
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
 
 class _CategoryCard extends StatelessWidget {
@@ -949,33 +768,36 @@ class _SectionLabel extends StatelessWidget {
 
   const _SectionLabel(this.title);
 
+  String _formatHeading(String raw) {
+    final trimmed = raw.trim();
+    if (trimmed.isEmpty) return trimmed;
+    final hasLowercase = RegExp(r'[a-z]').hasMatch(trimmed);
+    if (hasLowercase) return trimmed;
+    const smallWords = {'and', 'of', 'the', 'for', 'in', 'to', 'with'};
+    final words = trimmed.split(RegExp(r'\s+'));
+    return List.generate(words.length, (index) {
+      final word = words[index];
+      if (word == 'AI' || word == 'RTI') return word;
+      final lower = word.toLowerCase();
+      if (index > 0 && smallWords.contains(lower)) return lower;
+      return lower[0].toUpperCase() + lower.substring(1);
+    }).join(' ');
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Row(
-      children: [
-        Container(
-          width: 4,
-          height: 16,
-          decoration: BoxDecoration(
-            color: AppColors.mustardGold,
-            borderRadius: BorderRadius.circular(2),
-          ),
-        ),
-        const SizedBox(width: 8),
-        Expanded(
-          child: Text(
-            title.toUpperCase(),
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
-              color: AppColors.deepNavy,
-              fontSize: 13,
-              fontWeight: FontWeight.w800,
-              letterSpacing: 1.1,
-            ),
-          ),
-        ),
-      ],
+    return Text(
+      _formatHeading(title),
+      maxLines: 2,
+      overflow: TextOverflow.ellipsis,
+      style: const TextStyle(
+        fontFamily: 'NotoSerif',
+        fontFamilyFallback: ['Georgia', 'Times New Roman', 'serif'],
+        color: AppColors.deepNavy,
+        fontSize: 20,
+        fontWeight: FontWeight.w700,
+        height: 1.25,
+      ),
     );
   }
 }
@@ -1021,23 +843,23 @@ class _DesktopHeader extends StatelessWidget implements PreferredSizeWidget {
               icon: Icon(
                 selected ? items[index].selectedIcon : items[index].icon,
                 size: 18,
-                color: selected ? AppColors.deepNavy : AppColors.navyBlue,
+                color: selected ? Colors.white : AppColors.navyBlue,
               ),
               label: Text(
                 items[index].label,
                 style: TextStyle(
-                  color: selected ? AppColors.deepNavy : AppColors.navyBlue,
+                  color: selected ? Colors.white : AppColors.navyBlue,
                   fontWeight: selected ? FontWeight.w700 : FontWeight.w600,
                 ),
               ),
               style: TextButton.styleFrom(
                 backgroundColor:
-                    selected ? AppColors.mustardGold : Colors.transparent,
+                    selected ? AppColors.maroon : Colors.transparent,
                 minimumSize: const Size(48, 44),
                 padding:
                     const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(AppTheme.radiusM),
+                  borderRadius: BorderRadius.circular(AppTheme.radiusS),
                 ),
               ),
             ),
@@ -1112,7 +934,7 @@ class _FloatingBottomNav extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(vertical: 8),
                       decoration: BoxDecoration(
                         color: selected
-                            ? AppColors.mustardGold
+                            ? AppColors.maroon
                             : Colors.transparent,
                         borderRadius: BorderRadius.circular(AppTheme.radiusM),
                       ),
@@ -1122,7 +944,7 @@ class _FloatingBottomNav extends StatelessWidget {
                           Icon(
                             selected ? item.selectedIcon : item.icon,
                             color: selected
-                                ? AppColors.deepNavy
+                                ? Colors.white
                                 : AppColors.paleBlue,
                             size: 22,
                           ),
@@ -1133,7 +955,7 @@ class _FloatingBottomNav extends StatelessWidget {
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
                               color: selected
-                                  ? AppColors.deepNavy
+                                  ? Colors.white
                                   : AppColors.paleBlue,
                               fontSize: 11,
                               fontWeight:
@@ -1163,7 +985,7 @@ class _BottomNavItem {
 }
 
 // ---------------------------------------------
-// 3 Core Action Power Hubs (Pastel Cards Matching Screenshot 1)
+// 3 Core Legal Hubs (Asymmetric Navy Primary + Ruled Folio Ledger)
 // ---------------------------------------------
 
 class _ThreeActionHubs extends StatelessWidget {
@@ -1173,230 +995,274 @@ class _ThreeActionHubs extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final hubs = [
-      _HubData(
-        tag: '30+ COURT TEMPLATES',
-        title: 'Draft Legal Documents',
-        subtitle:
-            'Rent Agreements, 15-Day Legal Demand Notices, Cheque Bounce, Affidavits & RTIs with instant PDF download.',
-        icon: Icons.edit_document,
-        buttonText: 'Create Document',
-        backgroundColor: AppColors.paleBlue,
-        badgeBgColor: AppColors.surfaceContainerLowest,
-        badgeTextColor: AppColors.deepNavy,
-        onTap: () => context.push('/home/legal-writing'),
-      ),
-      _HubData(
-        tag: 'AI CONTRACT AUDITOR',
-        title: 'Audit & Review Contracts',
-        subtitle:
-            'Scan leases, offer letters & NDAs before signing. Detect one-sided clauses, lock-in penalties & get a Safety Score.',
-        icon: Icons.fact_check_outlined,
-        buttonText: 'Audit Document',
-        backgroundColor: AppColors.paleYellow,
-        badgeBgColor: AppColors.surfaceContainerLowest,
-        badgeTextColor: AppColors.deepNavy,
-        onTap: () => context.push('/home/document-review'),
-      ),
-      _HubData(
-        tag: 'INSTANT LEGAL RESOLUTION',
-        title: 'Resolve Legal Disputes',
-        subtitle:
-            'Withheld salary, security deposit theft, money recovery, or cyber fraud — get exact Indian laws & action plans.',
-        icon: Icons.gavel_rounded,
-        buttonText: 'Solve Dispute',
-        backgroundColor: AppColors.paleGreen,
-        badgeBgColor: AppColors.surfaceContainerLowest,
-        badgeTextColor: AppColors.deepNavy,
-        onTap: () => context.go('/home/analyzer'),
-      ),
-    ];
+    final disputeHub = _HubData(
+      title: 'Resolve Legal Disputes',
+      subtitle:
+          'Withheld salary, security deposit theft, money recovery, or cyber fraud — get exact Indian laws and step-by-step action plans.',
+      icon: Icons.gavel_rounded,
+      buttonText: 'Solve Dispute',
+      onTap: () => context.go('/home/analyzer'),
+    );
+
+    final draftingHub = _HubData(
+      title: 'Draft Legal Documents',
+      subtitle:
+          'Rent Agreements, 15-Day Legal Demand Notices, Cheque Bounce, Affidavits & RTIs with instant PDF download.',
+      icon: Icons.edit_document,
+      buttonText: 'Create Document',
+      onTap: () => context.push('/home/legal-writing'),
+    );
+
+    final auditHub = _HubData(
+      title: 'Audit & Review Contracts',
+      subtitle:
+          'Scan leases, offer letters & NDAs before signing. Detect one-sided clauses, lock-in penalties & get a Safety Score.',
+      icon: Icons.fact_check_outlined,
+      buttonText: 'Audit Document',
+      onTap: () => context.push('/home/document-review'),
+    );
 
     if (isDesktop) {
-      return Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: hubs
-            .map((hub) => Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 6),
-                    child: _HubCard(data: hub),
-                  ),
-                ))
-            .toList(),
+      return IntrinsicHeight(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Expanded(
+              flex: 5,
+              child: _FeaturedDisputeHub(data: disputeHub),
+            ),
+            const SizedBox(width: 20),
+            Expanded(
+              flex: 7,
+              child: _RuledDocumentHubs(
+                first: draftingHub,
+                second: auditHub,
+              ),
+            ),
+          ],
+        ),
       );
     }
 
     return Column(
-      children: hubs
-          .map((hub) => Padding(
-                padding: const EdgeInsets.only(bottom: 12),
-                child: _HubCard(data: hub),
-              ))
-          .toList(),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _FeaturedDisputeHub(data: disputeHub),
+        const SizedBox(height: 16),
+        _RuledDocumentHubs(
+          first: draftingHub,
+          second: auditHub,
+        ),
+      ],
     );
   }
 }
 
 class _HubData {
-  final String tag;
   final String title;
   final String subtitle;
   final IconData icon;
   final String buttonText;
-  final Color backgroundColor;
-  final Color badgeBgColor;
-  final Color badgeTextColor;
   final VoidCallback onTap;
 
   const _HubData({
-    required this.tag,
     required this.title,
     required this.subtitle,
     required this.icon,
     required this.buttonText,
-    required this.backgroundColor,
-    required this.badgeBgColor,
-    required this.badgeTextColor,
     required this.onTap,
   });
 }
 
-class _HubCard extends StatelessWidget {
+class _FeaturedDisputeHub extends StatelessWidget {
   final _HubData data;
 
-  const _HubCard({required this.data});
+  const _FeaturedDisputeHub({required this.data});
 
   @override
   Widget build(BuildContext context) {
-    final radius = BorderRadius.circular(AppTheme.radiusL);
-    return HoverStayRevealBox(
-      onTap: data.onTap,
-      borderRadius: radius,
-      builder: (context, isRevealed) {
-        return AnimatedContainer(
-          duration: const Duration(milliseconds: 200),
-          width: double.infinity,
-          decoration: BoxDecoration(
-            color: data.backgroundColor,
-            borderRadius: radius,
-            border: Border.all(
-              color: isRevealed
-                  ? AppColors.deepNavy.withValues(alpha: 0.35)
-                  : AppColors.outline,
-              width: isRevealed ? 1.5 : 1,
-            ),
-            boxShadow: [
-              BoxShadow(
-                color: isRevealed
-                    ? AppColors.deepNavy.withValues(alpha: 0.12)
-                    : AppColors.shadow,
-                blurRadius: isRevealed ? 16 : 10,
-                offset: Offset(0, isRevealed ? 5 : 3),
-              ),
-            ],
-          ),
-          padding: const EdgeInsets.all(18),
-          child: Column(
+    return Container(
+      padding: const EdgeInsets.all(24),
+      decoration: BoxDecoration(
+        color: AppColors.deepNavy,
+        borderRadius: BorderRadius.circular(AppTheme.radiusM),
+        border: Border.all(color: AppColors.deepNavyDark, width: 1),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Top row: Tag badge & Icon badge
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 10, vertical: 5),
-                    decoration: BoxDecoration(
-                      color: data.badgeBgColor,
-                      borderRadius: BorderRadius.circular(8),
-                      border: Border.all(
-                        color: AppColors.outline,
-                        width: 1,
-                      ),
-                    ),
-                    child: Text(
-                      data.tag,
-                      style: TextStyle(
-                        color: data.badgeTextColor,
-                        fontSize: 10.5,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: 0.8,
-                      ),
-                    ),
-                  ),
-                  AnimatedContainer(
-                    duration: const Duration(milliseconds: 200),
-                    padding: const EdgeInsets.all(8),
-                    decoration: BoxDecoration(
-                      color: isRevealed
-                          ? AppColors.mustardGold.withValues(alpha: 0.3)
-                          : AppColors.surfaceContainerLowest,
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    child: Icon(
-                      data.icon,
-                      color: AppColors.deepNavy,
-                      size: 20,
-                    ),
-                  ),
-                ],
+              Icon(
+                data.icon,
+                color: Colors.white,
+                size: 26,
               ),
-              const SizedBox(height: 14),
-
-              // Title
+              const SizedBox(height: 16),
               Text(
                 data.title,
                 style: const TextStyle(
-                  color: AppColors.deepNavy,
-                  fontSize: 18,
-                  fontWeight: FontWeight.w800,
+                  fontFamily: 'NotoSerif',
+                  fontFamilyFallback: ['Georgia', 'Times New Roman', 'serif'],
+                  color: Colors.white,
+                  fontSize: 22,
+                  fontWeight: FontWeight.w700,
+                  height: 1.25,
                 ),
               ),
-
-              // Subtitle (revealed on hover or mobile stay)
-              HoverRevealContent(
-                isRevealed: isRevealed,
-                padding: const EdgeInsets.only(top: 8, bottom: 2),
-                child: Text(
-                  data.subtitle,
-                  style: const TextStyle(
-                    color: AppColors.navyBlue,
-                    fontSize: 13,
-                    height: 1.45,
-                    fontWeight: FontWeight.w400,
-                  ),
+              const SizedBox(height: 10),
+              Text(
+                data.subtitle,
+                style: const TextStyle(
+                  color: AppColors.paleBlue,
+                  fontSize: 14,
+                  height: 1.5,
+                  fontWeight: FontWeight.w400,
                 ),
               ),
+            ],
+          ),
+          const SizedBox(height: 22),
+          ElevatedButton(
+            onPressed: data.onTap,
+            style: ElevatedButton.styleFrom(
+              backgroundColor: AppColors.maroon,
+              foregroundColor: Colors.white,
+              elevation: 0,
+              minimumSize: const Size(160, 44),
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(AppTheme.radiusS),
+              ),
+            ),
+            child: Text(
+              data.buttonText,
+              style: const TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w700,
+                color: Colors.white,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
 
-              const SizedBox(height: 14),
+class _RuledDocumentHubs extends StatelessWidget {
+  final _HubData first;
+  final _HubData second;
 
-              // Action pill
-              Row(
+  const _RuledDocumentHubs({required this.first, required this.second});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        color: AppColors.surfaceContainerLowest,
+        borderRadius: BorderRadius.circular(AppTheme.radiusM),
+        border: Border.all(color: AppColors.deepNavy, width: 1.2),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          _RuledHubRow(data: first, showBottomBorder: true),
+          _RuledHubRow(data: second, showBottomBorder: false),
+        ],
+      ),
+    );
+  }
+}
+
+class _RuledHubRow extends StatelessWidget {
+  final _HubData data;
+  final bool showBottomBorder;
+
+  const _RuledHubRow({required this.data, required this.showBottomBorder});
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: data.onTap,
+      child: Container(
+        padding: const EdgeInsets.all(20),
+        decoration: showBottomBorder
+            ? const BoxDecoration(
+                border: Border(
+                  bottom: BorderSide(color: AppColors.outline, width: 1),
+                ),
+              )
+            : null,
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: const EdgeInsets.only(top: 2),
+              child: Icon(
+                data.icon,
+                color: AppColors.maroon,
+                size: 22,
+              ),
+            ),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    data.buttonText,
+                    data.title,
                     style: const TextStyle(
+                      fontFamily: 'NotoSerif',
+                      fontFamilyFallback: ['Georgia', 'Times New Roman', 'serif'],
                       color: AppColors.deepNavy,
-                      fontSize: 13.5,
-                      fontWeight: FontWeight.w800,
+                      fontSize: 17.5,
+                      fontWeight: FontWeight.w700,
+                      height: 1.25,
                     ),
                   ),
-                  const SizedBox(width: 4),
-                  AnimatedSlide(
-                    duration: const Duration(milliseconds: 200),
-                    offset: isRevealed ? const Offset(0.25, 0) : Offset.zero,
-                    child: const Icon(
-                      Icons.arrow_forward_rounded,
-                      size: 16,
-                      color: AppColors.mustardGold,
+                  const SizedBox(height: 6),
+                  Text(
+                    data.subtitle,
+                    style: const TextStyle(
+                      color: AppColors.textSecondary,
+                      fontSize: 13.5,
+                      height: 1.45,
+                      fontWeight: FontWeight.w400,
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  OutlinedButton(
+                    onPressed: data.onTap,
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: AppColors.deepNavy,
+                      side: const BorderSide(color: AppColors.deepNavy, width: 1.2),
+                      minimumSize: const Size(48, 38),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 8,
+                      ),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(AppTheme.radiusS),
+                      ),
+                    ),
+                    child: Text(
+                      data.buttonText,
+                      style: const TextStyle(
+                        color: AppColors.deepNavy,
+                        fontSize: 13,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
                   ),
                 ],
               ),
-            ],
-          ),
-        );
-      },
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

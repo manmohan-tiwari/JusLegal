@@ -56,13 +56,13 @@ class WelcomeScreen extends ConsumerStatefulWidget {
 class _WelcomeScreenState extends ConsumerState<WelcomeScreen>
     with SingleTickerProviderStateMixin {
   // Design tokens (8px grid)
-  static const Color _ink = Color(0xFF17294A);
-  static const Color _paper = Color(0xFFF9F7F2);
-  static const Color _accent = Color(0xFFF5B82E);
+  static const Color _ink = AppColors.deepNavy;
+  static const Color _paper = AppColors.archivalPaper;
+  static const Color _accent = AppColors.maroon;
   static const Color _moss = Color(0xFF6CC47A);
-  static const Color _muted = Color(0xFF3D6A96);
-  static const double _radiusField = 12.0;
-  static const double _radiusBtn = 14.0;
+  static const Color _muted = AppColors.navyBlue;
+  static const double _radiusField = 8.0;
+  static const double _radiusBtn = 6.0;
 
   final _form = GlobalKey<FormState>();
   final _name = TextEditingController();
@@ -357,13 +357,15 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen>
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Refined serif headline without all-caps, eyebrows, or single-word accents
+            // Authoritative serif headline matching the landing & in-app brand
             Text(
               'Get Legal Clarity',
-              style: GoogleFonts.fraunces(
-                fontSize: 40,
-                fontWeight: FontWeight.w600,
-                letterSpacing: -0.4,
+              style: const TextStyle(
+                fontFamily: 'NotoSerif',
+                fontFamilyFallback: ['Georgia', 'Times New Roman', 'serif'],
+                fontSize: 38,
+                fontWeight: FontWeight.w700,
+                letterSpacing: -0.25,
                 color: _ink,
                 height: 1.15,
               ),
@@ -491,7 +493,7 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen>
             ),
             const SizedBox(height: 24),
 
-            // Primary "Create account" button: only amber element, full width, --radius-btn, navy text
+            // Primary "Create account" button: Judicial Maroon with white text
             SizedBox(
               width: double.infinity,
               height: 52,
@@ -503,11 +505,11 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen>
                       return _accent.withValues(alpha: 0.55);
                     }
                     if (states.contains(WidgetState.hovered)) {
-                      return const Color(0xFFE5A822); // subtle darken on hover
+                      return AppColors.maroonDark;
                     }
                     return _accent;
                   }),
-                  foregroundColor: WidgetStateProperty.all(_ink),
+                  foregroundColor: WidgetStateProperty.all(Colors.white),
                   elevation: WidgetStateProperty.all(0),
                   shape: WidgetStateProperty.resolveWith((states) {
                     final side = states.contains(WidgetState.focused)
@@ -525,15 +527,16 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen>
                         height: 22,
                         child: CircularProgressIndicator(
                           strokeWidth: 2,
-                          color: _ink,
+                          color: Colors.white,
                         ),
                       )
                     : Text(
                         'Create account',
-                        style: GoogleFonts.plusJakartaSans(
+                        style: const TextStyle(
+                          fontFamily: 'IBMPlexSans',
                           fontSize: 16,
                           fontWeight: FontWeight.w700,
-                          color: _ink,
+                          color: Colors.white,
                         ),
                       ),
               ),
@@ -1012,10 +1015,9 @@ class _EmailVerificationScreenState
             TextButton(
                 onPressed: _loading ? null : _changeEmail,
                 child: const Text('Change Email')),
-            TextButton.icon(
+            TextButton(
               onPressed: () => context.go('/home'),
-              icon: const Icon(Icons.arrow_forward_rounded, size: 16, color: AppColors.mustardGold),
-              label: const Text(
+              child: const Text(
                 'Explore App as Guest / Skip for now',
                 style: TextStyle(
                   fontWeight: FontWeight.w700,
@@ -1142,10 +1144,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             TextButton(
                 onPressed: () => context.push('/mobile-login'),
                 child: const Text('Login with Mobile')),
-            TextButton.icon(
+            TextButton(
               onPressed: () => context.go('/home'),
-              icon: const Icon(Icons.arrow_forward_rounded, size: 16, color: AppColors.mustardGold),
-              label: const Text(
+              child: const Text(
                 'Explore App as Guest',
                 style: TextStyle(
                   fontWeight: FontWeight.w700,

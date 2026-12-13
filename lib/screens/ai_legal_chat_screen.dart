@@ -241,7 +241,7 @@ class _AILegalChatScreenState extends ConsumerState<AILegalChatScreen> {
             const SizedBox(width: 10),
             Container(
               decoration: BoxDecoration(
-                color: AppColors.mustardGold,
+                color: AppColors.maroon,
                 shape: BoxShape.circle,
                 boxShadow: const [
                   BoxShadow(
@@ -260,9 +260,9 @@ class _AILegalChatScreenState extends ConsumerState<AILegalChatScreen> {
                   onPressed: isSendUnavailable ? null : _sendMessage,
                   style: IconButton.styleFrom(
                     minimumSize: const Size(48, 48),
-                    foregroundColor: AppColors.deepNavy,
+                    foregroundColor: Colors.white,
                   ),
-                  icon: const Icon(Icons.arrow_upward_rounded, color: AppColors.deepNavy, size: 22),
+                  icon: const Icon(Icons.arrow_upward_rounded, color: Colors.white, size: 22),
                 ),
               ),
             ),
@@ -314,11 +314,11 @@ class _MessageBubble extends StatelessWidget {
               padding: const EdgeInsets.all(7),
               decoration: const BoxDecoration(
                 shape: BoxShape.circle,
-                color: AppColors.mustardGold,
+                color: AppColors.maroon,
               ),
               child: const Icon(
                 Icons.balance_rounded,
-                color: AppColors.deepNavy,
+                color: Colors.white,
                 size: 16,
               ),
             ),
@@ -449,10 +449,10 @@ class _MessageBubble extends StatelessWidget {
                       Container(
                         padding: const EdgeInsets.all(12),
                         decoration: BoxDecoration(
-                          color: AppColors.paleYellow,
-                          borderRadius: BorderRadius.circular(12),
+                          color: AppColors.maroonTint,
+                          borderRadius: BorderRadius.circular(10),
                           border: Border.all(
-                            color: const Color(0xFFF3DE9C),
+                            color: AppColors.maroon.withValues(alpha: 0.25),
                             width: 1,
                           ),
                         ),
@@ -574,7 +574,7 @@ class _MessageBubble extends StatelessWidget {
               ),
               child: const Icon(
                 Icons.person_rounded,
-                color: AppColors.mustardGold,
+                color: Colors.white,
                 size: 16,
               ),
             ),

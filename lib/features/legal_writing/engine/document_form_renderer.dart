@@ -137,15 +137,15 @@ class _DocumentFormRendererState extends ConsumerState<DocumentFormRenderer> {
           Container(
             padding: const EdgeInsets.all(10),
             decoration: BoxDecoration(
-              color: AppColors.mustardGold.withValues(alpha: 0.20),
-              borderRadius: BorderRadius.circular(12),
+              color: Colors.white.withValues(alpha: 0.12),
+              borderRadius: BorderRadius.circular(10),
               border: Border.all(
-                color: AppColors.mustardGold.withValues(alpha: 0.4),
+                color: Colors.white.withValues(alpha: 0.24),
               ),
             ),
             child: Icon(
               widget.definition.category.icon,
-              color: AppColors.mustardGold,
+              color: Colors.white,
               size: 24,
             ),
           ),
@@ -439,23 +439,23 @@ class _DocumentFormRendererState extends ConsumerState<DocumentFormRenderer> {
             height: 52,
             child: ElevatedButton.icon(
               onPressed: widget.isGenerating ? null : _handleNext,
-              icon: Icon(nextIcon, size: 20, color: AppColors.deepNavy),
+              icon: Icon(nextIcon, size: 20, color: Colors.white),
               label: Text(
                 widget.isGenerating
                     ? (canGenerate ? 'Generating...' : 'Please wait')
                     : nextLabel,
                 style: const TextStyle(
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w700,
                   fontSize: 14,
-                  color: AppColors.deepNavy,
+                  color: Colors.white,
                 ),
               ),
               style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.mustardGold,
-                foregroundColor: AppColors.deepNavy,
+                backgroundColor: AppColors.maroon,
+                foregroundColor: Colors.white,
                 elevation: 0,
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: BorderRadius.circular(8),
                 ),
               ),
             ),

@@ -725,21 +725,21 @@ class _DocumentFormScreenState extends ConsumerState<DocumentFormScreen> {
           width: double.infinity,
           height: 50,
           child: ElevatedButton.icon(
-            icon: const Icon(Icons.picture_as_pdf, color: AppColors.deepNavy),
+            icon: const Icon(Icons.picture_as_pdf, color: Colors.white),
             label: const Text(
               'Download / Print PDF',
               style: TextStyle(
-                fontWeight: FontWeight.w800,
+                fontWeight: FontWeight.w700,
                 fontSize: 14,
-                color: AppColors.deepNavy,
+                color: Colors.white,
               ),
             ),
             style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.mustardGold,
-              foregroundColor: AppColors.deepNavy,
+              backgroundColor: AppColors.maroon,
+              foregroundColor: Colors.white,
               elevation: 0,
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(14),
+                borderRadius: BorderRadius.circular(8),
               ),
             ),
             onPressed: () => LegalPdfService.showPrintPreview(

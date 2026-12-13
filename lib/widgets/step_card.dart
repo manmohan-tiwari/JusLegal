@@ -16,10 +16,9 @@ class StepCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Alternate badges between Mustard Gold and Pale Blue like in Screenshot 2
-    final isGold = index % 2 == 0;
-    final badgeBg = isGold ? AppColors.mustardGold : AppColors.paleBlue;
-    final badgeTextColor = AppColors.deepNavy;
+    final isMaroon = index % 2 == 0;
+    final badgeBg = isMaroon ? AppColors.maroon : AppColors.paleBlue;
+    final badgeTextColor = isMaroon ? Colors.white : AppColors.deepNavy;
     final formattedNumber = (index + 1).toString().padLeft(2, '0');
     final hasTitle = title != null && title!.trim().isNotEmpty;
     final radius = BorderRadius.circular(AppTheme.radiusL);
@@ -58,16 +57,7 @@ class StepCard extends StatelessWidget {
                 height: 44,
                 decoration: BoxDecoration(
                   color: badgeBg,
-                  borderRadius: BorderRadius.circular(12),
-                  boxShadow: [
-                    BoxShadow(
-                      color: isGold
-                          ? AppColors.mustardGold.withValues(alpha: 0.28)
-                          : AppColors.navyBlue.withValues(alpha: 0.12),
-                      blurRadius: isRevealed ? 12 : 8,
-                      offset: Offset(0, isRevealed ? 4 : 3),
-                    ),
-                  ],
+                  borderRadius: BorderRadius.circular(10),
                 ),
                 alignment: Alignment.center,
                 child: Text(

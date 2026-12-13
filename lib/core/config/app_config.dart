@@ -12,7 +12,6 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart' as dotenv;
-import 'package:google_fonts/google_fonts.dart';
 
 import '../../l10n/gen/app_localizations.dart';
 import '../../models/document_category_model.dart';

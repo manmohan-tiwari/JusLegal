@@ -195,14 +195,13 @@ class ResultStep extends StatelessWidget {
                       const SizedBox(width: 6),
                       Expanded(
                         child: Text(
-                          selectedType.label.toUpperCase(),
+                          selectedType.label,
                           style: Theme.of(context)
                               .textTheme
-                              .labelSmall
+                              .titleSmall
                               ?.copyWith(
                                 color: AppColors.primaryNavy,
-                                fontWeight: FontWeight.w800,
-                                letterSpacing: 0.5,
+                                fontWeight: FontWeight.w700,
                               ),
                         ),
                       ),

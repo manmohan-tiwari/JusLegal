@@ -421,15 +421,15 @@ Analyze the document thoroughly and provide:
                     Container(
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
-                        color: AppColors.mustardGold.withValues(alpha: 0.20),
-                        borderRadius: BorderRadius.circular(12),
+                        color: Colors.white.withValues(alpha: 0.12),
+                        borderRadius: BorderRadius.circular(10),
                         border: Border.all(
-                          color: AppColors.mustardGold.withValues(alpha: 0.4),
+                          color: Colors.white.withValues(alpha: 0.24),
                         ),
                       ),
                       child: const Icon(
                         Icons.fact_check_outlined,
-                        color: AppColors.mustardGold,
+                        color: Colors.white,
                         size: 26,
                       ),
                     ),
@@ -504,7 +504,7 @@ Analyze the document thoroughly and provide:
                               cat.icon,
                               size: 16,
                               color: isSelected
-                                  ? AppColors.mustardGold
+                                  ? Colors.white
                                   : AppColors.slateBlue,
                             ),
                             const SizedBox(width: 8),
@@ -745,21 +745,21 @@ Analyze the document thoroughly and provide:
                             ),
                           )
                         : const Icon(Icons.analytics_outlined,
-                            color: AppColors.deepNavy),
+                            color: Colors.white),
                     label: Text(
                       _isAnalyzing ? 'Auditing Document...' : 'Analyze Document',
                       style: const TextStyle(
                         fontSize: 15,
-                        fontWeight: FontWeight.w800,
-                        color: AppColors.deepNavy,
+                        fontWeight: FontWeight.w700,
+                        color: Colors.white,
                       ),
                     ),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.mustardGold,
-                      foregroundColor: AppColors.deepNavy,
+                      backgroundColor: AppColors.maroon,
+                      foregroundColor: Colors.white,
                       elevation: 0,
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(14),
+                        borderRadius: BorderRadius.circular(8),
                       ),
                     ),
                   ),
@@ -878,7 +878,7 @@ class _CheckboxRow extends StatelessWidget {
               value: value,
               onChanged: onChanged,
               activeColor: AppColors.deepNavy,
-              checkColor: AppColors.mustardGold,
+              checkColor: Colors.white,
               materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
             ),
             const SizedBox(width: 6),

@@ -580,8 +580,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             ElevatedButton(
               onPressed: () => Navigator.of(context).pop(),
               style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.mustardGold,
-                foregroundColor: AppColors.deepNavy,
+                backgroundColor: AppColors.maroon,
+                foregroundColor: Colors.white,
                 elevation: 0,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(10),
@@ -918,12 +918,13 @@ class _SettingsSection extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.only(left: 4, bottom: 8),
           child: Text(
-            title.toUpperCase(),
+            title,
             style: const TextStyle(
-              fontSize: 11,
-              fontWeight: FontWeight.w800,
-              letterSpacing: 0.8,
-              color: AppColors.slateBlue,
+              fontFamily: 'NotoSerif',
+              fontFamilyFallback: ['Georgia', 'Times New Roman', 'serif'],
+              fontSize: 15,
+              fontWeight: FontWeight.w700,
+              color: AppColors.deepNavy,
             ),
           ),
         ),

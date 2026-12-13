@@ -40,12 +40,12 @@ class CaseHeaderImageWidget extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(10),
             decoration: BoxDecoration(
-              color: AppTheme.legalGold.withValues(alpha: 0.2),
-              borderRadius: BorderRadius.circular(12),
+              color: Colors.white.withValues(alpha: 0.12),
+              borderRadius: BorderRadius.circular(10),
             ),
             child: const Icon(
               Icons.gavel_rounded,
-              color: AppTheme.legalGold,
+              color: Colors.white,
               size: 24,
             ),
           ),
@@ -69,7 +69,7 @@ class CaseHeaderImageWidget extends StatelessWidget {
                   Text(
                     category,
                     style: theme.textTheme.bodySmall?.copyWith(
-                      color: AppTheme.legalGold,
+                      color: AppColors.paleBlue,
                       fontWeight: FontWeight.w500,
                     ),
                     maxLines: 1,
